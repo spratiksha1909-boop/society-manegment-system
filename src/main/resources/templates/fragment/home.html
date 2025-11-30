@@ -1,0 +1,197 @@
+<!-- Home Fragment -->
+<div th:fragment="Home">
+
+    <!-- Hero Section -->
+    <div class="container-fluid p-0" 
+         style="background: url(/images/bg.jpeg) no-repeat center center/cover; height:100vh; overflow:hidden;">
+        <div class="d-flex align-items-center justify-content-center w-100 h-100" 
+             style="background-color: rgba(0,0,0,0.4);">
+            <div class="text-center text-white px-4">
+                <h1 class="animate__animated animate__fadeInDown fw-bold" 
+                    style="font-size:50px; font-family:cursive;">
+                    Welcome to COMMUNO – THE SOCIETY APP
+                </h1>
+                <p class="animate__animated animate__fadeInUp fs-5 mt-3" 
+                   style="font-size:30px; color:#FFF085;">
+                    Manage your society operations, residents, and resources efficiently and seamlessly.
+                </p>
+                <a href="/register" 
+                   class="btn btn-primary btn-lg mt-3 animate__animated animate__fadeInUp">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Title Section -->
+    <div class="container mt-5">
+        <h1 class="text-center fw-bold" style="color:black; font-size:50px;">
+            COMMUNO – THE SOCIETY MANAGEMENT SYSTEM
+        </h1>
+    </div>
+
+	<!-- Info Cards Section -->
+	<div class="container mt-4">
+	    <div class="row py-4" style="background-color:#A2F4FD;">
+	        
+	        <!-- Left Column -->
+	        <div class="col-4">
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                🏠 <b>Comprehensive Resident and Flat Management</b><br>
+	                Manage all flats and residents with role-based access.
+	            </div>
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                💳 <b>Automated Maintenance Billing & Online Payment Tracking</b><br>
+	                Generate bills, pay online, and track pending dues.
+	            </div>
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                📦 <b>Smart Delivery and Courier Tracking</b><br>
+	                Track all deliveries with real-time updates.
+	            </div>
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                📝 <b>Centralized Digital Notice Board</b><br>
+	                Displays all society announcements in one place.
+	            </div>
+	        </div>
+
+	        <!-- Center Image -->
+	        <div class="col-4 d-flex justify-content-center align-items-center">
+	            <img src="/images/com.jpeg" class="img-fluid rounded shadow-lg" alt="Society Image">
+	        </div>
+
+	        <!-- Right Column -->
+	        <div class="col-4">
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                🛂 <b>Digital Visitor Registration</b><br>
+	                Register and monitor visitors digitally for enhanced safety.
+	            </div>
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                📊 <b>Automated Reports for Income & Expenses</b><br>
+	                Generate financial reports and track dues efficiently.
+	            </div>
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                📅 <b>Event Scheduling & Community Activity Management</b><br>
+	                Plan and manage society events, meetings, and activities.
+	            </div>
+	            <div class="mb-4 p-3 rounded shadow-lg bg-white">
+	                🛠️ <b>Complaint & Feedback Management</b><br>
+	                Submit complaints or feedback and track their resolution.
+	            </div>
+	        </div>
+
+	    </div>
+	</div>
+
+    <!-- Accordion Section -->
+    <div class="container-fluid mt-4">
+        <div class="row" style="background-color:#F5F5F4; min-height:450px;">
+            <div class="col-md-6 d-flex justify-content-center align-items-center">
+                <div class="accordion w-100" id="accordionExample" style="max-width:500px;">
+                    <div class="accordion-item rounded mb-3">
+                        <h4 class="accordion-header" id="headingOne">
+                            <button class="accordion-button w-100" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne"
+                                    style="color:#1C398E; font-weight:bold; background:#f8f9fa; border-radius:8px; height:80px;">
+                                FOR RESIDENTS
+                                <span class="ms-auto arrow">▼</span>
+                            </button>
+                        </h4>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                            <div class="accordion-body text-secondary">
+                                Maintenance Bill Payment, Account Statement, Reminders, Instant Receipts, Advance/Deposit payments.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item rounded mb-3">
+                        <h4 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed w-100" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"
+                                    style="color:#1C398E; font-weight:bold; background:#f8f9fa; border-radius:8px; height:80px;">
+                                FOR ADMIN
+                                <span class="ms-auto arrow">▼</span>
+                            </button>
+                        </h4>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body text-secondary">
+                                Automatic Bill Generation, Complete Accounting, Bank Reconciliation, Fixed Deposit Management, Expense Management, 100+ Reports.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item rounded mb-3">
+                        <h4 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed w-100" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree"
+                                    style="color:#1C398E; font-weight:bold; background:#f8f9fa; border-radius:8px; height:80px;">
+                                POPULAR FEATURES
+                                <span class="ms-auto arrow">▼</span>
+                            </button>
+                        </h4>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body text-secondary">
+                                Billing & Payment Gateway, Expense Management, Bank Reconciliation, Financial Statements.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 d-flex justify-content-center align-items-center">
+                <img src="/images/photo.jpeg" alt="Office" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="container my-5">
+        <div class="row align-items-center justify-content-center" style="min-height: 300px;">
+            <div class="col-6 d-flex justify-content-center align-items-center">
+                <img src="/images/mango.jpeg" class="circle-shape" alt="Mango">
+            </div>
+            <div class="col-6">
+                <p>
+                    A residential society works efficiently through proper management of resources, facilities, and people. 
+                    Residents contribute to maintenance funds and follow community rules, while administrators or the managing committee 
+                    coordinate tasks like upkeep of common areas, security, and utilities.
+                </p>
+                <p>
+                    Regular meetings, digital record-keeping, and clear communication ensure transparency and smooth functioning. 
+                    Modern society management systems further simplify operations by automating billing, tracking payments, 
+                    managing expenses, and providing instant updates to residents. 
+                </p>
+                <button class="btn btn-primary rounded-pill px-4 py-2">
+                    Watch Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action Section -->
+    <div class="container-fluid" style="background-color:#53EAFD; min-height:300px; display:flex; align-items:center; justify-content:center; text-align:center;">
+        <div class="row w-100">
+            <div class="col-12">
+                <h2 class="fw-bold text-dark animate__animated animate__fadeInDown">
+                    Our platform connects residents, committees, and management
+                </h2>
+                <p class="lead text-dark mt-3">
+                    Ensuring smooth communication, secure payments, and stress-free community living.
+                </p>
+                <a href="/register" class="btn btn-primary btn-lg mt-3 animate__animated animate__fadeInUp rounded-pill">
+                    Get Started Free
+                </a>
+            </div>
+        </div>
+    </div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Accordion Arrow Script -->
+<script>
+document.querySelectorAll('.accordion-button').forEach(button => {
+    button.addEventListener('click', function () {
+        const arrow = this.querySelector('.arrow');
+        setTimeout(() => {
+            arrow.textContent = this.classList.contains('collapsed') ? '▼' : '▲';
+        }, 10);
+    });
+});
+</script>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Maintenance Bill</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"> 
+</head>
+<body>
+
+    <div class="container mt-4">
+        <h2>Create New Maintenance Bill</h2>
+        <hr/>
+
+        <form th:action="@{/admin/bill/save}" th:object="${bill}" method="post">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group mb-3">
+                <label for="flatOwnerId">Select Flat Owner:</label>
+                <select id="flatOwnerId" name="flatOwnerId" class="form-control" required>
+                    <option value="">-- Select Owner --</option>
+                    <option th:each="owner : ${flatOwners}" 
+                            th:value="${owner.id}" 
+                            th:text="${owner.ownerName + ' (' + owner.ownerEmail + ')'}">
+                        John Doe (john@example.com)
+                    </option>
+                </select>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label for="billMonth">Bill Month:</label>
+                    <input type="text" th:field="*{billMonth}" class="form-control" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="billYear">Bill Year:</label>
+                    <input type="number" th:field="*{billYear}" class="form-control" required/>
+                </div>
+            </div>
+
+            <h3>Maintenance Components</h3>
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label for="maintenanceFee">Maintenance Fee (₹):</label>
+                    <input type="number" step="0.01" th:field="*{maintenanceFee}" class="form-control" value="0.00" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="sinkingFund">Sinking Fund (₹):</label>
+                    <input type="number" step="0.01" th:field="*{sinkingFund}" class="form-control" value="0.00" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="waterCharges">Water Charges (₹):</label>
+                    <input type="number" step="0.01" th:field="*{waterCharges}" class="form-control" value="0.00" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="repairFund">Repair & Fund (₹):</label>
+                    <input type="number" step="0.01" th:field="*{repairFund}" class="form-control" value="0.00" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="otherCharges">Other Charges (₹):</label>
+                    <input type="number" step="0.01" th:field="*{otherCharges}" class="form-control" value="0.00" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="totalAmount">Total Amount (₹):</label>
+                    <input type="number" step="0.01" th:field="*{totalAmount}" class="form-control" required/>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    <label for="dueDate">Due Date:</label>
+                    <input type="date" th:field="*{dueDate}" class="form-control" required/>
+                </div>
+                <div class="col-md-6 form-group mb-3">
+                    <label for="status">Status:</label>
+                    <select th:field="*{status}" class="form-control" required>
+                        <option value="PENDING">PENDING</option>
+                        <option value="PAID">PAID</option>
+                        <option value="OVERDUE">OVERDUE</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success me-2">Save Bill</button>
+            <a th:href="@{/admin/bill/list}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+
+</body>
+</html>

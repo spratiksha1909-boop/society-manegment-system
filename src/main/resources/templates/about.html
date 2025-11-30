@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5qfN3q9/s1aFq3T9p3Gz6uH3iV5zI3tL2dK3hP8z2n2lV5z5h7S7j2K3n7F2Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Custom Styles for a modern look */
+        .challenge-card {
+            border-left: 5px solid var(--bs-primary);
+            transition: transform 0.3s ease;
+        }
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        .section-header {
+            color: #1447E6; /* Deep Blue for Headings */
+            font-weight: 700;
+        }
+        .solution-list li {
+            margin-bottom: 10px;
+        }
+        .solution-list li strong {
+            color: #0d6efd; /* Highlight problem in dark blue */
+        }
+        .solution-list li em {
+            color: #28a745; /* Highlight solution in green */
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div th:replace="fragment/navbar :: navbar"></div>
+    
+    <div class="container my-5 pt-5">
+        
+        <div class="row bg-light p-4 rounded-3 shadow-sm mb-5">
+            <div class="col-md-4 mb-4 text-center">
+                <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                <h2 class="section-header">Our Mission</h2>
+                <p>Empower residents with technology for seamless operations, enhanced security, and clear communication.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center border-start border-end">
+                <i class="fas fa-cogs fa-3x text-success mb-3"></i>
+                <h2 class="section-header">What We Do</h2>
+                <p>Replace chaotic, manual processes with a unified, efficient digital management system.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                <h2 class="section-header">Key Features</h2>
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-check-circle text-primary me-2"></i>Automated Billing & Accounting</li>
+                    <li><i class="fas fa-check-circle text-primary me-2"></i>Enhanced Security & Access Control</li>
+                    <li><i class="fas fa-check-circle text-primary me-2"></i>Easy Communication & Notices</li>
+                </ul>
+            </div>
+        </div>
+        
+        <hr class="my-5">
+
+        <h2 class="text-center section-header mb-5">Common Challenges in Society Management</h2>
+        
+        <div class="row g-4 solution-list">
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm challenge-card border-primary">
+                    <p class="mb-1"><i class="fas fa-bell me-2 text-danger"></i> <strong>Poor communication:</strong> Residents miss notices, events, or maintenance alerts.</p>
+                    <p class="mb-0 small"><i class="fas fa-arrow-right me-2 text-success"></i> <em>Fix:</em> In-app announcements, push/SMS notifications, group chats, scheduled reminders.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm challenge-card border-danger">
+                    <p class="mb-1"><i class="fas fa-wallet me-2 text-danger"></i> <strong>Payment delays & reconciliation:</strong> Late maintenance payments, manual reconciliation.</p>
+                    <p class="mb-0 small"><i class="fas fa-arrow-right me-2 text-success"></i> <em>Fix:</em> Online/auto payments, invoice history, automated reminders, clear ledgers, exportable reports.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm challenge-card border-secondary">
+                    <p class="mb-1"><i class="fas fa-user-shield me-2 text-danger"></i> <strong>Visitor & delivery management:</strong> Manual registers are slow, insecure, error-prone.</p>
+                    <p class="mb-0 small"><i class="fas fa-arrow-right me-2 text-success"></i> <em>Fix:</em> Digital visitor logs, QR passes, photo capture, SMS alerts to residents.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm challenge-card border-warning">
+                    <p class="mb-1"><i class="fas fa-headset me-2 text-danger"></i> <strong>Complaint & issue tracking:</strong> Complaints get lost or repeated; no status updates.</p>
+                    <p class="mb-0 small"><i class="fas fa-arrow-right me-2 text-success"></i> <em>Fix:</em> Ticketing system with priorities, SLA timers, assignment to staff, status updates.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm challenge-card border-info">
+                    <p class="mb-1"><i class="fas fa-calendar-alt me-2 text-danger"></i> <strong>Facility booking conflicts:</strong> Double bookings for common areas.</p>
+                    <p class="mb-0 small"><i class="fas fa-arrow-right me-2 text-success"></i> <em>Fix:</em> Real-time booking calendar, conflict prevention, approval workflows.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card p-3 shadow-sm challenge-card border-success">
+                    <p class="mb-1"><i class="fas fa-chart-bar me-2 text-danger"></i> <strong>Lack of transparency in accounts:</strong> Residents distrust fund usage.</p>
+                    <p class="mb-0 small"><i class="fas fa-arrow-right me-2 text-success"></i> <em>Fix:</em> Publish expense reports, receipts, audit trail, member access to budgets.</p>
+                </div>
+            </div>
+            
+            <div class="col-12 text-center mt-4">
+                <p class="text-muted small">...and many more challenges addressed by our comprehensive platform.</p>
+            </div>
+        </div>
+        
+        <hr class="my-5">
+
+        <h2 class="text-center section-header mb-5">Key Features: What a Great System Offers</h2>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm p-3 border-top border-5 border-primary">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-2x text-primary mb-3"></i>
+                        <h5 class="card-title fw-bold">Resident/Member Management</h5>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Detailed profiles & occupancy tracking.</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Quick search and reporting.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm p-3 border-top border-5 border-success">
+                    <div class="card-body">
+                        <i class="fas fa-money-check-alt fa-2x text-success mb-3"></i>
+                        <h5 class="card-title fw-bold">Fee & Payment Management</h5>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Automated billing & online payments.</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Dues tracking and late payment reminders.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm p-3 border-top border-5 border-info">
+                    <div class="card-body">
+                        <i class="fas fa-comment-dots fa-2x text-info mb-3"></i>
+                        <h5 class="card-title fw-bold">Communication Tools</h5>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Bulk SMS, emails, and notifications.</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Integrated feedback channels.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm p-3 border-top border-5 border-warning">
+                    <div class="card-body">
+                        <i class="fas fa-wrench fa-2x text-warning mb-3"></i>
+                        <h5 class="card-title fw-bold">Maintenance & Task Management</h5>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Track repairs and maintenance requests.</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Vendor rating and history system.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm p-3 border-top border-5 border-danger">
+                    <div class="card-body">
+                        <i class="fas fa-lock fa-2x text-danger mb-3"></i>
+                        <h5 class="card-title fw-bold">Security & Access Control</h5>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Digital visitor & delivery management.</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Secure, role-based access.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm p-3 border-top border-5 border-secondary">
+                    <div class="card-body">
+                        <i class="fas fa-file-invoice-dollar fa-2x text-secondary mb-3"></i>
+                        <h5 class="card-title fw-bold">Accounting & Reporting</h5>
+                        <ul class="list-unstyled small">
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Track expenses, income, and budgets.</li>
+                            <li><i class="fas fa-check-circle text-success me-2"></i>Generate detailed financial reports.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

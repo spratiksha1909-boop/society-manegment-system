@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Rented Tenant List</title>
+</head>
+<body>
+    <h1>All Rented Units</h1>
+    <p>Viewing a list of all tenants fetched from the database using **findAll()**.</p>
+    
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Flat/Room No.</th>
+                <th>Tenant Name</th>
+                <th>Due Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="tenant : ${tenantList}">
+                <td th:text="${tenant.id}">1</td>
+                <td th:text="${tenant.flatNumber}">A-101</td> 
+                <td th:text="${tenant.name}">Tenant Name</td>
+                
+                <td th:text="${'₹' + #numbers.formatDecimal(tenant.rentAmount, 0, 'COMMA', 2, 'POINT')}">₹0.00</td>
+                
+                <td th:class="${tenant.rentAmount > 0 ? 'amount-due' : 'paid'}">
+                    <span th:if="${tenant.rentAmount > 0}">DUE</span>
+                    <span th:unless="${tenant.rentAmount > 0}">PAID</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

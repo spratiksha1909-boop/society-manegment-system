@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Rent Payment</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Rent Payment Reminder</h1>
+
+        <p>Dear <b th:text="${tenant.name}">Tenant Name</b>,</p>
+        <p>This is your personalized payment link for your monthly rent for Flat/Room <b th:text="${tenant.flatNumber}">A-101</b>.</p>
+
+        <div class="details-box">
+            <p><strong>Due Amount:</strong> 
+                <span style="color: red;" th:text="${'₹' + #numbers.formatDecimal(tenant.rentAmount, 0, 'COMMA', 2, 'POINT')}">₹15,000.00</span>
+            </p>
+            <p><strong>Due Date:</strong> 
+                <span th:text="${formattedDueDate}">05 October 2025</span>
+            </p>
+        </div>
+
+        <a th:href="@{${paymentLink}}" style="padding: 10px 20px; background-color: blue; color: white; text-decoration: none;">
+            Pay Rent Now
+        </a>
+    </div>
+</body>
+</html>

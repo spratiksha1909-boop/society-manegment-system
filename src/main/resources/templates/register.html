@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            /* Keep the attractive gradient background */
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            /* Remove the item-center/justify-center so the navbar can be at the top */
+            /* We will handle the form position separately */
+        }
+        
+        .main-content {
+            flex-grow: 1; /* Allows content to fill the space */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px; /* Space for the navbar */
+            padding-bottom: 40px;
+        }
+
+        .form-container {
+            width: 780px; /* Slightly wider for better field separation */
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-top: 5px solid #2575fc;
+        }
+
+        .form-container h2 {
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #2575fc;
+            text-align: center;
+        }
+
+        .btn-custom {
+            background: #2575fc;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 200px; /* Wider button */
+            display: block;
+            margin: 0 auto;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background: #6a11cb;
+            box-shadow: 0 0 10px rgba(106, 17, 203, 0.5);
+        }
+
+        label.form-label {
+            font-weight: 600; /* Bolder labels */
+            color: #333;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #2575fc;
+            box-shadow: 0 0 5px rgba(37,117,252,0.6);
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="fragment/navbar :: navbar"></div>
+
+<div class="main-content">
+    <div class="form-container">
+        <h2>Register New Resident</h2>
+        
+        <div th:if="${message}" class="alert alert-success text-center" role="alert" th:text="${message}">
+            Registration successful!
+        </div>
+        <div th:if="${error}" class="alert alert-danger text-center" role="alert" th:text="${error}">
+            Registration failed!
+        </div>
+
+        <form action="/register" method="post">
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label">First Name</label>
+                    <input type="text" name="firstName" class="form-control" placeholder="Enter first name" required>
+                </div>
+                <div class="col">
+                    <label class="form-label">Last Name</label>
+                    <input type="text" name="lastName" class="form-control" placeholder="Enter last name" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label">Username (Email)</label>
+                    <input type="email" name="username" class="form-control" placeholder="Enter email address" required>
+                </div>
+                <div class="col">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label class="form-label">District</label>
+                    <select id="district" name="district" class="form-select" required>
+                        <option value="">-- Select District --</option>
+                        <th:block th:each="district : ${districts}">
+                            <option th:value="${district.id}" th:text="${district.name}"></option>
+                        </th:block>
+                    </select>
+                </div>
+                <div class="col">
+                    <label class="form-label">Taluka</label>
+                    <select id="taluka" name="taluka" class="form-select" required>
+                        <option value="">-- Select Taluka --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-7">
+                    <label class="form-label">Select Existing Society</label>
+                    <select id="society" name="society" class="form-select">
+                        <option value="">-- Select Society --</option>
+                    </select>
+                </div>
+                <div class="col-5 d-flex align-items-center">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input" type="checkbox" id="addNewSocietyCheck">
+                        <label class="form-check-label fw-bold text-primary" for="addNewSocietyCheck">
+                            Register a New Society?
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="newSocietyFields" style="display:none; border: 1px dashed #2575fc; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                <h6 class="text-secondary fw-bold mb-3">New Society Details:</h6>
+                <div class="mb-3">
+                    <label class="form-label">New Society Name</label>
+                    <input type="text" id="newSocietyInput" name="newSociety" class="form-control" placeholder="Enter full society name (e.g., Green Meadows Apt.)">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Society Address/Info</label>
+                    <input type="text" id="newSocietyInfoInput" name="newSocietyInfo" class="form-control" placeholder="Enter address or brief description">
+                </div>
+            </div>
+
+
+            <button type="submit" class="btn btn-custom mt-4">Register Account</button>
+        </form>
+        <div class="text-center mt-3">
+            <small>Already have an account? <a href="/login" class="text-primary fw-bold">Login Here</a></small>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const districtSelect = document.getElementById("district");
+    const talukaSelect = document.getElementById("taluka");
+    const societySelect = document.getElementById("society");
+    
+    // New Society Elements
+    const addNewCheck = document.getElementById("addNewSocietyCheck");
+    const newSocietyFieldsDiv = document.getElementById("newSocietyFields");
+    const newSocietyInput = document.getElementById("newSocietyInput");
+    const newSocietyInfoInput = document.getElementById("newSocietyInfoInput"); // Corrected reference
+
+    // Initial State Check
+    newSocietyInput.required = false;
+    newSocietyInfoInput.required = false;
+
+    // Toggle new society input visibility and required status
+    addNewCheck.addEventListener("change", function() {
+        if (this.checked) {
+            societySelect.disabled = true;
+            societySelect.value = ""; // Clear existing selection
+            newSocietyFieldsDiv.style.display = "block";
+            newSocietyInput.required = true;
+            newSocietyInfoInput.required = true;
+        } else {
+            societySelect.disabled = false;
+            newSocietyFieldsDiv.style.display = "none";
+            newSocietyInput.required = false;
+            newSocietyInfoInput.required = false;
+        }
+    });
+
+    // Load Talukas when District changes
+    districtSelect.addEventListener("change", function() {
+        const districtId = this.value;
+        talukaSelect.innerHTML = '<option value="">-- Select Taluka --</option>';
+        societySelect.innerHTML = '<option value="">-- Select Society --</option>';
+        if (!districtId) return;
+
+        fetch('/talukas/' + districtId)
+            .then(res => res.json())
+            .then(data => {
+                data.forEach(t => {
+                    const option = document.createElement('option');
+                    option.value = t.id;
+                    option.textContent = t.name;
+                    talukaSelect.appendChild(option);
+                });
+            });
+    });
+
+    // Load Societies when Taluka changes
+    talukaSelect.addEventListener("change", function() {
+        const talukaId = this.value;
+        societySelect.innerHTML = '<option value="">-- Select Society --</option>';
+        if (!talukaId) return;
+
+        fetch('/societies/' + talukaId)
+            .then(res => res.json())
+            .then(data => {
+                data.forEach(s => {
+                    const option = document.createElement('option');
+                    option.value = s.id;
+                    option.textContent = s.name;
+                    societySelect.appendChild(option);
+                });
+            });
+    });
+});
+</script>
+</body>
+</html>

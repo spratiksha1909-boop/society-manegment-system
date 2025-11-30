@@ -1,0 +1,181 @@
+<div th:fragment="Dashboard">
+    
+    <div class="container-fluid p-5">
+        <h2 class="mb-5 text-center text-primary">Society Management Dashboard</h2>
+
+        <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-dynamic-border py-2 h-100" style="border-left-color: #dc3545;">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-auto"><i class="fas fa-hand-holding-usd fa-2x text-danger"></i></div>
+                            <div class="col">
+                                <div class="text-xs fw-bold text-danger text-uppercase mb-1">Dues Outstanding</div>
+                                <div class="h5 mb-0 fw-bold" th:text="'₹ ' + ${duesAmount}">₹ 1,25,000</div>
+                                <div class="text-muted small" th:text="${unitsOverdue} + ' Units Awaiting Payment'">45 Units Awaiting Payment</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-dynamic-border py-2 h-100" style="border-left-color: #28a745;">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-auto"><i class="fas fa-check-circle fa-2x text-success"></i></div>
+                            <div class="col">
+                                <div class="text-xs fw-bold text-success text-uppercase mb-1">Requests Resolved (Last 30 Days)</div>
+                                <div class="h5 mb-0 fw-bold" th:text="${resolvedCount} + ' / ' + ${totalRequests}">22 / 25</div>
+                                <div class="text-muted small" th:text="${successRate} + '% Success Rate'">88% Success Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-dynamic-border py-2 h-100" style="border-left-color: #ffc107;">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-auto"><i class="fas fa-hard-hat fa-2x text-warning"></i></div>
+                            <div class="col">
+                                <div class="text-xs fw-bold text-warning text-uppercase mb-1">Major Works Active</div>
+                                <div class="h5 mb-0 fw-bold">3 Ongoing Projects</div>
+                                <div class="text-muted small">Clubhouse, Parking Line Marking</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-dynamic-border py-2 h-100" style="border-left-color: #007bff;">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-auto"><i class="fas fa-bullhorn fa-2x text-primary"></i></div>
+                            <div class="col">
+                                <div class="text-xs fw-bold text-primary text-uppercase mb-1">Urgent Alert</div>
+                                <div class="h5 mb-0 fw-bold" th:text="${urgentAlert}">No Lift Access in Tower A!</div>
+                                <div class="text-muted small" th:text="'View ' + ${unreadCirculars} + ' Unread Circulars'">View 5 Unread Circulars</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div th:if="${showEventDashboard}" class="row g-4 mb-5">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white fw-bold">
+                        <i class="fas fa-calendar-check me-2"></i> Upcoming Society Events
+                        <a th:href="@{/admin/events/new}" class="btn btn-sm btn-light float-end">
+                            <i class="fas fa-plus me-1"></i> New Event
+                        </a>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div th:if="${eventSummaries == null or eventSummaries.isEmpty()}" class="p-3 text-center text-muted">
+                            No upcoming events scheduled. <a th:href="@{/admin/events/new}">Create one now</a>.
+                        </div>
+
+                        <div th:unless="${eventSummaries == null or eventSummaries.isEmpty()}" class="row g-4">
+                            
+                            <div th:each="event : ${eventSummaries}" class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="card h-100 shadow-sm border-start border-3" 
+                                     th:classappend="${event.isPublished ? 'border-success' : 'border-warning'}">
+                                    <div class="card-body">
+                                        
+                                        <h5 class="card-title text-primary" style="font-style: italic;">
+                                            <span th:text="${event.title}">Diwali Festival</span>
+                                        </h5>
+                                        
+                                        <h6 class="card-subtitle mb-2 text-muted small">
+                                            <i class="fas fa-calendar-alt me-1"></i> 
+                                            <span th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy')}">01 Jan 2024</span> at
+                                            <span th:text="${#temporals.format(event.eventDate, 'HH:mm')}">18:00</span>
+                                            
+                                            <span th:if="${!event.isPublished}" class="badge bg-warning text-dark ms-2">DRAFT</span>
+                                        </h6>
+                                        
+                                        <p class="card-text mt-3 mb-3 text-break small text-muted" th:text="${event.title}">
+                                            [Description placeholder]
+                                        </p>
+                                        
+										<form th:action="@{/admin/events/{id}/delete(id=${event.eventId})}" 
+										      method="post" 
+										      onsubmit="return confirm('Are you sure you want to delete this event? This action cannot be undone.');" 
+										      class="d-inline-block">
+										    
+										    <input type="hidden" name="_method" value="delete" /> 
+										    
+										    <button type="submit" class="btn btn-sm btn-outline-danger">
+										        <i class="fas fa-trash"></i> Delete
+										    </button>
+										</form>
+
+                                        <a th:href="@{/admin/events/{id}/details(id=${event.eventId})}" class="btn btn-sm btn-outline-info float-end">
+                                            View Details
+                                        </a>
+
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white fw-bold"><i class="fas fa-chart-line me-2"></i> Monthly Maintenance Collection Trend</div>
+                    <div class="card-body">
+                        <canvas id="maintenanceCollectionChart" style="max-height: 350px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+    <script th:inline="javascript">
+        // Data passed from the Spring Model 
+        var months = /*[[${collectionMonths}]]*/ ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
+        var amounts = /*[[${collectionAmounts}]]*/ [200000, 250000, 180000, 300000, 220000];
+
+        // Ensure the element exists before initializing the chart
+        const chartElement = document.getElementById('maintenanceCollectionChart');
+        if (chartElement) {
+            const ctx = chartElement.getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Collection Amount (₹)',
+                        data: amounts,
+                        backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                        borderColor: '#007bff',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    
+    </div>

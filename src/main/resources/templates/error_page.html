@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error - Rent Management</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" /> 
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; padding-top: 50px; }
+        .error-container { background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); max-width: 500px; margin: auto; }
+        h1 { color: #dc3545; }
+        p { color: #333; }
+        .details { color: #6c757d; font-size: 0.9em; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+        .home-link { display: inline-block; margin-top: 20px; padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        .home-link:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    
+    <div class="error-container">
+        <h1>❌ We Hit a Snag!</h1>
+        
+        <p>We are unable to process your request at this time.</p>
+        
+        <div th:if="${error}">
+            <p style="color: red; font-weight: bold;">
+                Details: <span th:text="${error}">An unknown error occurred.</span>
+            </p>
+        </div>
+
+        <div th:unless="${error}">
+            <p>Reason: An unexpected error occurred within the application.</p>
+        </div>
+        
+        <a th:href="@{/rent-payments}" class="home-link">Go to Rent Dashboard</a>
+
+        <div class="details">
+            <p>© 2025 Rent Management System</p>
+        </div>
+    </div>
+
+</body>
+</html>

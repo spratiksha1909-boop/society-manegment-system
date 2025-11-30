@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Guard: Visitor Check-In</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .card { max-width: 600px; margin: 40px auto; }
+        #capture-area { border: 1px solid #ccc; border-radius: 8px; overflow: hidden; }
+        #video-feed, #photo-preview { width: 100%; height: 300px; object-fit: cover; }
+        #photo-preview { display: none; }
+        .success-border { border-color: #28a745 !important; border-width: 3px !important; }
+    </style>
+</head>
+<body>
+    
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white"><h4 class="mb-0">Visitor Check-In</h4></div>
+        <div class="card-body">
+            
+            <form id="visitorForm" th:action="@{/log-visitor}" method="post">
+                
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+                
+                <div class="mb-3"><label for="visitorName" class="form-label">Visitor Name</label><input type="text" class="form-control" id="visitorName" name="visitorName" required></div>
+                <div class="mb-3"><label for="mobileNumber" class="form-label">Mobile Number</label><input type="tel" class="form-control" id="mobileNumber" name="mobileNumber" required></div>
+                <div class="mb-3"><label for="flatNumber" class="form-label">Flat No. / Unit</label><input type="text" class="form-control" id="flatNumber" name="flatNumber" required></div>
+                <div class="mb-3"><label for="reason" class="form-label">Reason for Visit</label><input type="text" class="form-control" id="reason" name="reason"></div>
+
+                <div class="mb-3 text-center">
+                    <label class="form-label d-block">Visitor Photo Proof</label>
+                    <div id="capture-area" class="border">
+                        <video id="video-feed" autoplay></video>
+                        <canvas id="photo-canvas" style="display:none;"></canvas>
+                        <img id="photo-preview" alt="Captured Visitor Photo">
+                    </div>
+                    
+                    <button type="button" id="captureButton" class="btn btn-warning mt-3">
+                        <i class="fas fa-camera me-2"></i>Start Camera
+                    </button>
+                    
+                    <input type="hidden" id="capturedImage" name="capturedImageBase64" required>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100" id="submitButton" disabled>Check In Visitor</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video-feed');
+        const canvas = document.getElementById('photo-canvas');
+        const photoPreview = document.getElementById('photo-preview');
+        const captureButton = document.getElementById('captureButton');
+        const capturedImageInput = document.getElementById('capturedImage');
+        const submitButton = document.getElementById('submitButton');
+        const captureArea = document.getElementById('capture-area');
+        let stream;
+
+        function startCamera() {
+            if (stream) stream.getTracks().forEach(track => track.stop());
+            navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
+                .then(function(s) {
+                    stream = s;
+                    video.srcObject = stream;
+                    video.style.display = 'block';
+                    photoPreview.style.display = 'none';
+                    captureArea.classList.remove('success-border');
+                    captureButton.textContent = 'Capture Photo';
+                    captureButton.classList.remove('btn-secondary');
+                    captureButton.classList.add('btn-warning');
+                    captureButton.onclick = takePhoto;
+                    submitButton.disabled = true;
+                })
+                .catch(function(error) {
+                    alert('Error accessing camera. Please ensure permissions are granted.');
+                });
+        }
+
+        function takePhoto() {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            const imageDataURL = canvas.toDataURL('image/jpeg', 0.8);
+            
+            stream.getTracks().forEach(track => track.stop());
+            video.style.display = 'none';
+            
+            photoPreview.src = imageDataURL;
+            photoPreview.style.display = 'block';
+            
+            capturedImageInput.value = imageDataURL;
+            
+            captureArea.classList.add('success-border');
+            submitButton.disabled = false;
+            captureButton.textContent = 'Retake Photo';
+            captureButton.classList.remove('btn-warning');
+            captureButton.classList.add('btn-secondary');
+            captureButton.onclick = startCamera;
+        }
+
+        window.onload = startCamera;
+    </script>
+</body>
+</html>

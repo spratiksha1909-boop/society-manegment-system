@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Room Details</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"/>
+</head>
+<body>
+<div class="container mt-5">
+    
+    <h2 class="mb-4">Details for Room <span th:text="${room.roomNo}">101</span></h2>
+    
+    <div class="card p-4">
+        <h4 class="card-title">Location Information</h4>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Building:</strong> <span th:text="${room.buildingNo}">A</span></li>
+            <li class="list-group-item"><strong>Floor:</strong> <span th:text="${room.floorNo}">1</span></li>
+            <li class="list-group-item"><strong>Society:</strong> <span th:text="${room.society.name}">Green View Society</span></li>
+        </ul>
+    </div>
+
+    <div th:if="${owner}" class="card p-4 mt-4 border-success">
+        <h4 class="card-title text-success">Owner and Financial Details</h4>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Owner Name:</strong> <span th:text="${owner.ownerName}">Priya Sharma</span></li>
+            <li class="list-group-item"><strong>Email:</strong> <span th:text="${owner.ownerEmail}">owner@example.com</span></li>
+            <li class="list-group-item"><strong>Occupancy Status:</strong> <span th:text="${owner.status}">Occupied</span></li>
+            
+            <li class="list-group-item"><strong>Area (SqFt):</strong> <span th:text="${owner.areaSqft}">1200.00</span></li>
+            <li class="list-group-item"><strong>Maintenance Due (₹):</strong> <span th:text="${owner.maintenanceDue}">0.00</span></li>
+        </ul>
+    </div>
+
+    <div th:unless="${owner}" class="alert alert-warning mt-4">
+        Owner details have not been entered or linked for this room yet.
+    </div>
+    
+    <a th:href="@{/show-details}" class="btn btn-secondary mt-4">Back to Society View</a>
+    
+</div>
+</body>
+</html>

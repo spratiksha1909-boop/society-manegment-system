@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Maintenance Bill Management</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+          crossorigin="anonymous">
+          
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+    <style>
+        /* Custom Styles for Maintenance Bill Manager */
+
+        /* Body and Typography */
+        body {
+            background-color: #f7f9fc; /* Light, subtle background color */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Header Style */
+        header {
+            background-color: #007bff !important; /* Primary blue from Bootstrap */
+            color: white;
+            border-bottom: 5px solid #0056b3;
+        }
+
+        /* Container and Main Headings */
+        .container {
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+
+        h2.text-primary {
+            color: #007bff !important;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        /* Card Styling (Form) */
+        .card {
+            border-radius: 10px; /* Rounded corners for modern look */
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Softer shadow */
+        }
+
+        .card-header {
+            border-top-left-radius: 10px !important;
+            border-top-right-radius: 10px !important;
+            padding: 15px 20px;
+            background-color: #e9f0f9 !important; /* Lighter header color */
+        }
+
+        /* Form Control Enhancements */
+        .form-control, .form-select {
+            border-radius: 6px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+        }
+
+        /* Table Styling */
+        .table {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden; /* Ensures table corners are respected */
+        }
+
+        .table-dark th {
+            background-color: #343a40;
+            color: white;
+            border-color: #454d55;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #f0f4f7; /* Custom stripe color */
+        }
+
+        /* Button Styling */
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            transform: translateY(-1px); /* Slight lift on hover */
+        }
+
+        /* Utility Classes */
+        .text-secondary {
+            color: #6c757d !important;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 0.4em 0.6em;
+            font-weight: 600;
+            border-radius: 0.375rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-primary text-white p-3 mb-4 shadow-sm">
+        <div class="container">
+            <h1 class="h3"><i class="fas fa-file-invoice-dollar"></i> Maintenance Manager</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="mb-4 text-primary">Maintenance Bill Management</h2>
+
+        <div th:if="${isAdmin}" class="card shadow-lg mb-5 border-0">
+            <div class="card-header bg-light text-primary fw-bold fs-5">
+                Generate New Maintenance Bill
+            </div>
+            <div class="card-body">
+                <form id="billForm" th:object="${billRequest}">
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="societyDetailId" class="form-label">Select Unit/Flat:</label>
+                            <select id="societyDetailId" th:field="*{societyDetailId}" class="form-select" required>
+                                <option value="">-- Select Unit --</option>
+                                <option th:each="unit : ${allUnits}" 
+                                        th:value="${unit.id}" 
+                                        th:text="${unit.buildingNo + '-' + unit.floorNo + '-' + unit.roomNo}">
+                                    B-1-101
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="billingMonth" class="form-label">Billing Month (MM/YYYY):</label>
+                            <input type="month" id="billingMonth" th:field="*{billingMonth}" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3 text-secondary border-bottom pb-2">Charge Details</h5>
+                    
+                    <div class="row mb-3 g-3">
+                        <div class="col-md-4">
+                            <label for="commonAreaCharge" class="form-label">Common Area Charge:</label>
+                            <input type="number" id="commonAreaCharge" th:field="*{commonAreaCharge}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="electricityCharge" class="form-label">Electricity Charge:</label>
+                            <input type="number" id="electricityCharge" th:field="*{electricityCharge}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="waterCharge" class="form-label">Water Charge:</label>
+                            <input type="number" id="waterCharge" th:field="*{waterCharge}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3 g-3">
+                        <div class="col-md-4">
+                            <label for="parkingCharge" class="form-label">Parking Charge:</label>
+                            <input type="number" id="parkingCharge" th:field="*{parkingCharge}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="securityCharge" class="form-label">Security Charge:</label>
+                            <input type="number" id="securityCharge" th:field="*{securityCharge}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="repairFundContribution" class="form-label">Repair Fund Contribution:</label>
+                            <input type="number" id="repairFundContribution" th:field="*{repairFundContribution}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4 g-3">
+                        <div class="col-md-4">
+                            <label for="housekeepingCharge" class="form-label">Housekeeping Charge:</label>
+                            <input type="number" id="housekeepingCharge" th:field="*{housekeepingCharge}" class="form-control" value="0.00" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg shadow">
+                        <i class="fas fa-cogs"></i> Generate Bill
+                    </button>
+                    <div id="message" class="mt-3"></div>
+                </form>
+            </div>
+        </div>
+        
+        <h3 class="mt-5 mb-3 text-secondary border-bottom pb-2"><i class="fas fa-list-alt"></i> Bill History</h3>
+
+        <div th:if="${billsList.empty}" class="alert alert-info shadow-sm">
+            No maintenance bills found.
+        </div>
+
+        <div th:unless="${billsList.empty}" class="table-responsive shadow-sm">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Unit</th>
+                        <th>Billing Period</th>
+                        <th>Due Date</th>
+                        <th>Total Due</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="bill : ${billsList}" th:if="${bill != null AND bill.societyDetail != null}"> 
+                        <td th:text="${bill.id}">1</td>
+                        
+                        <td th:text="${bill.societyDetail?.buildingNo + '-' + bill.societyDetail?.roomNo ?: 'N/A'}" class="fw-bold">B-101</td>
+                        
+                        <td th:text="${bill.billingMonth}">2025-10</td>
+                        <td th:text="${bill.dueDate}">2025-11-10</td>
+                        
+                        <td th:text="${bill.totalAmountDue != null ? ('$' + #numbers.formatDecimal(bill.totalAmountDue, 0, 'COMMA', 2, 'POINT')) : '$0.00'}" class="text-success fw-bold">$550.00</td>                 
+                        
+                        <td>
+                            <span th:classappend="${bill.status == 'PAID' ? 'badge bg-success' : (bill.status == 'OVERDUE' ? 'badge bg-danger' : 'badge bg-warning text-dark')}"
+                                  th:text="${bill.status ?: 'PENDING'}">PENDING</span>
+                        </td>
+                        
+                        <td>
+                            <a th:href="@{'/api/maintenance/bills/' + ${bill.id} + '/download'}" class="btn btn-sm btn-info text-white shadow-sm" target="_blank">
+                                <i class="fas fa-download"></i> PDF
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.getElementById('billForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageDiv = document.getElementById('message');
+
+            const billData = {
+                societyDetailId: form.elements['societyDetailId'].value,
+                billingMonth: form.elements['billingMonth'].value,
+                
+                commonAreaCharge: parseFloat(form.elements['commonAreaCharge'].value) || 0,
+                electricityCharge: parseFloat(form.elements['electricityCharge'].value) || 0,
+                waterCharge: parseFloat(form.elements['waterCharge'].value) || 0, 
+                parkingCharge: parseFloat(form.elements['parkingCharge'].value) || 0,
+                securityCharge: parseFloat(form.elements['securityCharge'].value) || 0,
+                repairFundContribution: parseFloat(form.elements['repairFundContribution'].value) || 0,
+                housekeepingCharge: parseFloat(form.elements['housekeepingCharge'].value) || 0
+            };
+
+            fetch('/api/maintenance/bills', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(billData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    return response.text().then(text => { 
+                        try {
+                            const errorJson = JSON.parse(text);
+                            throw new Error(errorJson.message || 'Server error');
+                        } catch (e) {
+                            throw new Error('Server error: ' + text);
+                        }
+                    });
+                }
+            })
+            .then(data => {
+                messageDiv.className = 'mt-3 alert alert-success';
+                messageDiv.textContent = 'Bill generated successfully! ID: ' + data.id;
+                // Reload the page to show the new bill in the history
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500); 
+            })
+            .catch(error => {
+                messageDiv.className = 'mt-3 alert alert-danger';
+                messageDiv.textContent = 'Error generating bill: ' + error.message;
+            });
+        });
+    </script>
+</body>
+</html>

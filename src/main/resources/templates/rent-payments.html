@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Make Payment</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Payment for <span th:text="${tenant.name}"></span></h1>
+        
+        <div th:if="${tenant.rentAmount > 0}">
+            <p>Rent Amount Due: ₹<span th:text="${tenant.rentAmount}"></span></p>
+            <p>Due Date: <span th:text="${formattedDueDate}"></span></p>
+
+            <p>Click the link below to initiate payment:</p>
+            <a th:href="@{${paymentLink}}" class="payment-button">Initiate Payment Securely</a>
+        </div>
+        
+        <div th:unless="${tenant.rentAmount > 0}">
+            <p>This rent has already been paid in full. Thank you!</p>
+        </div>
+
+        <a th:href="@{/rent-payments}">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

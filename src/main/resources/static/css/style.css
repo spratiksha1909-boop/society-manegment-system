@@ -1,0 +1,7 @@
+.circle-shape {
+  width: 300px;       /* bigger width */
+  height: 300px;      /* same as width for perfect circle */
+  object-fit: cover;  /* scales image nicely */
+  border-radius: 50%; /* makes circle */
+  display: block;     /* ensures proper alignment */
+}
